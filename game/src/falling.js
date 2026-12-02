@@ -1,9 +1,10 @@
 import { spawnWord, seededRandom } from './words.js';
 export const FLOOR = 614;
 export const WORD_HEIGHT = 83;
+const ROUND_DURATION_SECONDS = 90;
 export function newRound(seed = Date.now()) {
   return { mode: 'playing', score: 0, lives: 3, combo: 0, bestCombo: 0, caught: 0,
-    keys: 0, correct: 0, time: 90, elapsed: 0, words: [], target: null,
+    keys: 0, correct: 0, time: ROUND_DURATION_SECONDS, elapsed: 0, words: [], target: null,
     spawned: 0, spawnIn: 0.3, random: seededRandom(seed), speed: 0,
     banner: 'READ BACKWARDS. TYPE FORWARDS.', bannerTime: 3, feedback: '', effects: [] };
 }
@@ -30,7 +31,7 @@ export function catchWord(state, word) {
 export function advanceRound(state, dt) {
   if (state.mode !== 'playing') return;
   state.elapsed += dt;
-  state.time = Math.max(0, 90 - state.elapsed);
+  state.time = Math.max(0, ROUND_DURATION_SECONDS - state.elapsed);
   state.bannerTime = Math.max(0, state.bannerTime - dt);
   state.spawnIn -= dt;
   if (state.spawnIn <= 0 && state.words.length < 7) {
