@@ -1,18 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080e20">
-<title>BACKWORDS — Catch the Word Before It Lands</title>
-<link rel="icon" href="data:,">
-<style>
-*{box-sizing:border-box}html,body{margin:0;background:#070c19;height:100%;overflow:hidden}body{display:grid;place-items:center}canvas{display:block;width:min(100vw,177.7778vh);height:min(56.25vw,100vh);outline:none}button{position:fixed;left:-9999px}button:focus{left:16px;top:16px;padding:12px;z-index:2}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080e20">
+  <title>BACKWORDS — Catch the Word Before It Lands</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Fit the fixed-resolution field without stretching its aspect ratio. */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #070c19; height: 100%; overflow: hidden; }
+    body { display: grid; place-items: center; }
+    canvas {
+      display: block;
+      width: min(100vw, 177.7778vh);
+      height: min(56.25vw, 100vh);
+      outline: none;
+    }
+    button { position: fixed; left: -9999px; }
+    button:focus { left: 16px; top: 16px; padding: 12px; z-index: 2; }
+  </style>
 </head>
 <body>
-<canvas id="game" width="1280" height="720" tabindex="0" aria-label="BACKWORDS. Type falling words forwards. Enter starts, P pauses, Escape releases a target. A 90 second game with three lives.">BACKWORDS needs a browser with canvas support.</canvas>
-<button id="start">Start or restart BACKWORDS</button>
-<script type="module" src="./src/main.js"></script>
+  <canvas id="game" width="1280" height="720" tabindex="0" aria-label="BACKWORDS. Type falling words forwards. Enter starts, P pauses, Escape releases a target. A 90 second game with three lives.">BACKWORDS needs a browser with canvas support.</canvas>
+  <button id="start">Start or restart BACKWORDS</button>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
