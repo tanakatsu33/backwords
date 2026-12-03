@@ -4,6 +4,9 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
 
+const packageTitle = 'BACKWORDS';
+const includedFiles = ['game', 'screenshots'];
+
 const sourceDirectory = fileURLToPath(new URL('.', import.meta.url));
 const destination = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 const limits: DossierCaps = {
@@ -19,7 +22,7 @@ function assembleEntry(directory: string): void {
     throw new Error('Output must not be the repository itself.');
   }
   mkdirSync(directory, { recursive: true });
-  for (const name of ['game', 'screenshots']) {
+  for (const name of includedFiles) {
     cpSync(join(sourceDirectory, name), join(directory, name), { recursive: true });
   }
   // Describe the copies, rather than the repository, so the dossier matches the entry.
@@ -27,4 +30,4 @@ function assembleEntry(directory: string): void {
 }
 
 assembleEntry(destination);
-console.log('BACKWORDS: game, screenshots, and dossier ready.');
+console.log(`${packageTitle}: ${includedFiles.join(', ')}, and dossier ready.`);
