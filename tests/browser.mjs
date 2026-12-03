@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync, statSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 
-const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || '/home/hatch/workspace/tools/render/node_modules/playwright/index.mjs');
+const { chromium } = await import('/home/hatch/workspace/tools/render/node_modules/playwright/index.mjs');
 const server = spawn(process.execPath, ['serve.ts'], { stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((resolve, reject) => {
   server.stdout.once('data', resolve);
